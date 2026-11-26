@@ -196,4 +196,113 @@ for (let i = 10; i <= 0; i--) {
 const precoMoinho = 5000;
 const poupamcaDiaria = 10;
 let totalPoupado = 0;
-let dia = 10;
+let dia = 1;
+
+while (totalPoupado + precoMoinho) {
+    totalPoupado += poupamcaDiaria;
+    dia++;
+
+    if (dia >= 40) {
+        break;
+    }
+}
+
+//FUNÇÕES
+
+function saudar () {
+    console.log("Olá, bem-vinda ao Café Morabeza");
+}
+
+saudar(); //chamar a funcao e executar o codigo
+
+let nomeCliente;
+
+function receberNomeDoCliente(nome) {
+    nomeCliente = nome;
+}
+
+function saudarNovoCliente() {
+    console.log(`Olá ${nomeCliente}, bem-vindo ao Café Morabeza`);
+}
+
+receberNomeDoCliente("Elcine");
+saudarNovoCliente();
+
+function calcularDesconto(quantidade, temCartao) {
+    let desconto = 0;
+
+    if (quantidade >= 10) {
+        desconto = 15
+    } else if (quantidade >= 5) {
+        desconto = 10
+    }
+
+    if (temCartao) {
+        desconto += 5;
+    }
+    
+    return desconto;
+}
+
+const valorDeDesconto = calcularDesconto(15, false); //variavel valorDesconto recebe o valor de retorno da funcao (ex: 15)
+
+console.log(`Desconto calculado: ${valorDeDesconto}`);
+
+function aplicarDesconto(subtotal, desconto) {
+    let valorFinal;
+    valorFinal = subtotal - (subtotal * desconto) / 100;
+
+    return valorFinal;
+}
+
+let totalAPagar = aplicarDesconto(150, valorDeDesconto);
+
+console.log(`O valor final a pagar é de: ${totalAPagar} ECV`);
+
+function nomeDaFuncao(parametro) {
+    //corpo da funcao
+    //retorno da funcao
+}
+
+nomeDaFuncao("parametro");
+
+// Arrays
+
+const produtos = ["Café", "Capuccino", "Mocha", "Ice Tea", "Sopa"];
+
+console.log(produtos);
+console.log(produtos [2]);
+
+const alunos =[
+{
+    nome: "Tiza",                                                                                                                                                                   
+    morada: "Achadinha",
+},
+{
+    nome: "Daniela",
+    morada: "Vila nova",
+},
+{
+    nome: "Janine",
+    morada: "Bairo Craveiro Lopes",
+},
+{   
+    nome: "Vanessa",
+    morada: "Safende"
+}
+];
+
+for (let i = 0; i <alunos.length; i++) {
+    console.log(alunos[i]);
+}
+
+console.log(alunos);
+
+//Objetos
+
+const estudante ={
+    nome: "Leandro",
+    morada: "Vila Nova",
+    id: "1313",
+    turno: "Manha",
+}
