@@ -3,7 +3,7 @@
 // ==========================================================================
 
 // 1. Destino (switch)
-const codigo = (prompt("Destino: 1 Assomada, 2 Tarrafal, 3 Pedra Badejo, 4 Cidade Velha") ?? "").trim;
+const codigo = (prompt("Destino: 1 Assomada, 2 Tarrafal, 3 Pedra Badejo, 4 Cidade Velha") ?? "").trim();
 console.log("codigo recebido:", JSON.stringify(codigo) );
 let destino;
 let preco;
