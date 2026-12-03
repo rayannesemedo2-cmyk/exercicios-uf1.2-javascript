@@ -344,3 +344,9 @@ const estudante ={
  itemMenu3.textContent = "Mocha";
 
  menu.appendChild(itemMenu3);
+
+ const button = document.querySelector("#abrir-loja");
+
+ button.addEventListener("Click", () => {
+   console.log("Loja aberta!");
+ });
