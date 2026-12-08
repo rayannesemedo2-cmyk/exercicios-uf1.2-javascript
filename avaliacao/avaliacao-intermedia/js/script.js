@@ -20,7 +20,7 @@ const TAXA_DESCONTO = 0.1;
 const MAX_PESSOAS = 10;
 const MAX_COMENTARIOS = 200;
 
-const inscricoes = []
+const inscricoes = [];
 
 //Elementos do DOM
 const formulario = document.querySelector("#formulario");
@@ -256,7 +256,7 @@ console.log(campo);
 
 campoValidaveis.forEach((campo) => {
   campo.addEventListener("input", () => {
-    valiadarCampo(campo);
+    validarCampo(campo);
   });
 
 
@@ -265,7 +265,7 @@ campoValidaveis.forEach((campo) => {
       validarCampo(campo);
     }
 
-    if (campo === campoAdulto || campo === campoCriancas) {
+    if (campo === campoAdultos || campo === campoCriancas) {
       atualizarPreco();
       validarCampo(campoAdultos);
       validarCampo(campoCriancas);
@@ -346,4 +346,5 @@ formulario-addEventListener("submit", (evente) => {
   atualizarPreco();
   atualizarContador();
   atualizarEstadoListaVazia();
+
 
