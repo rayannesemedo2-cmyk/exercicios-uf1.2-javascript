@@ -92,8 +92,8 @@ function validarEmail(valor) {
   if (
     email.includes(" ") ||
     !email.includes("@") ||
-    email.indexof("@") === 0 ||
-    email.indexof("@") === valor.length -1
+    email.indexOf("@") === 0 ||
+    email.indexOf("@") === valor.length -1
   ){
     return "Escrever um email valido como  examplo@exemplo.com";
   }
@@ -202,5 +202,92 @@ formulario.addEventListener("submit", function(evento) {
    //COLOCAR O FOCO NO PRIMEIRO CAMPO COM ERRO
    if (primeiroCampoInvalido !== null) {
     primeiroCampoInvalido.focus();
+   } else {
+    inscrever()
    }
 });
+
+camposValidados.forEach(function(campo){
+   campo.addEventListener("blur", function() {
+    validarCampo(campo);
+   })
+
+   campo.addEventListener("input", function() {
+    if(campo.getAttribute("aria-invalid") === "true") {
+      validarCampo(campo);
+    }
+   })
+})
+
+campoIdade.addEventListener("input", function() {
+  if (campoPercurso.getAttribute("aria-invalid") === "true") {
+    validarCampo(campoPercurso);
+  }
+})
+
+function calcularPreco(percurso, idade) {
+  const preco = PRECOS[percurso];
+
+  if (preco === undefined) {
+    return null;
+  }
+
+  if (validarIdade(idade) !== "") {
+    return null;
+  }
+  if (Number(idade) < IDADE_MEIO_PRECO) {
+   return preco / 2;
+  }
+  return preco;
+}
+
+function atualizarPreco() {
+  const preco = calcularPreco(
+    campoPercurso.value,
+    campoIdade.value
+  );
+
+  if (preco === null) {
+    elementoPreco.textContent = "-";
+  } else {
+    elementoPreco.textContent = preco + "escudo";
+  }
+}
+
+campoIdade.addEventListener("input", atualizarPreco);
+campoPercurso.addEventListener("change", atualizarPreco);
+
+atualizarPreco(); {
+const preco = calcularPreco(
+  campoPercurso.value,
+  campoIdade
+);
+
+if (preco === null) {
+  elementoPreco.textContent = "-";
+} else {
+  elementoPreco.textContent = preco + "escudo";
+}
+}
+
+function inscrever() {
+
+  const inscrito = {
+    dorsal: proximoDorsal,
+    nome: campoNome.value.trim(),
+    email: campoEmail.value.trim(),
+    idade: Number(campoIdade.value),
+    percurso: campoPercurso.value,
+    telefone: campoTelefone.value,
+    regulamento: campoRegulamento.value,
+    preco: calcularPreco(
+      campoPercurso.value,
+      campoIdade.value,
+    )
+  };
+  inscritos.push(inscrito);
+
+  proximoDorsal++;
+
+  console.log(inscritos);
+}

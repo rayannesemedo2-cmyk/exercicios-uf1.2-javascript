@@ -1,32 +1,34 @@
 const DESCONTO_CARTAO = 5;
 
-const menu = [
-  {
-    codigo: 1,
-    nome: "Cafe Expresso",
-    preco: 50,
-    disponivel: true,
-  },
-  {
-    codigo: 2,
-    nome: "Chá",
-    preco: 80,
-    disponivel: true,
-  },
-  {
-    codigo: 3,
-    nome: "Capuccino",
-    preco: 120,
-    disponivel: false,
-  },
-  {
-    codigo: 4,
-    nome: "Latte",
-    preco: 150,
-    disponivel: true,
-  },
-];
 
+//async .... await
+async function carregarDados() {
+
+//fazer pedido e esperar poe resposta e so entao utilizar od dados
+const dados = await fetch("./dados/menu.json").then(async (resposta) => {
+  if (resposta.ok && resposta.status === 200) {
+    return await resposta.json()
+  } else{
+    console.log("Ocorreu um erro ao tentar carregar o menu!")
+    return;
+  }
+
+})   
+return dados;
+}
+
+const resultado = carregarDados();
+
+let menu = [];
+
+resultado.then((res) => {
+  console.log({ res });
+  menu = res.menu;
+  desenharMenu();
+});
+
+
+ 
 function procurarProduto(menu, codigo) {
   // funcao find procura na array o primeiro elemento que satisfaça a condição
 
